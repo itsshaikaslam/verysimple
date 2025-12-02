@@ -1,6 +1,6 @@
 # VerySimple Blog Generator
 
-![Application Architecture](/app_architecture_infographic.png)
+![Application Architecture](app_architecture_infographic.png)
 
 A full-stack AI-powered blog generation application built with React, FastAPI, Celery, Redis, and PostgreSQL. It uses Google's Gemini AI to generate comprehensive blog posts from simple one-liner topics.
 
