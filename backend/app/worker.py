@@ -22,6 +22,7 @@ def create_blog_task(task_id: int, input_text: str):
         # Update status to PROCESSING
         task.status = "PROCESSING"
         db.commit()
+        db.refresh(task)
         
         # Generate blog
         blog_content = generate_blog(input_text)
@@ -30,12 +31,15 @@ def create_blog_task(task_id: int, input_text: str):
         task.output_text = blog_content
         task.status = "COMPLETED"
         db.commit()
+        db.refresh(task)
         
     except Exception as e:
         task.status = "FAILED"
         task.output_text = str(e)
         db.commit()
+        db.refresh(task)
     finally:
+        status = task.status
         db.close()
     
-    return task.status
+    return status
